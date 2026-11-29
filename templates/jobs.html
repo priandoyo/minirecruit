@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Available Jobs | MiniRecruit{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1>Available Vacancies</h1>
+
+    <p class="text-secondary">
+        Find the right opportunity for your career.
+    </p>
+
+    {% for job in jobs %}
+
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+
+            <h4>{{ job.title }}</h4>
+
+            <p>{{ job.department }} | {{ job.location }}</p>
+
+            <a href="/jobs/{{ job.id }}"
+               class="btn btn-outline-primary">
+                View Position
+            </a>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
