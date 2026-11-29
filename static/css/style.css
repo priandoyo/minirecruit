@@ -1,0 +1,38 @@
+body {
+    background-color: #f8fafc;
+    color: #24364b;
+    font-family: Arial, sans-serif;
+}
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #073763,
+        #1264a3
+    );
+    color: white;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-weight: 700;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background-color: #1264a3;
+    border-color: #1264a3;
+}
+
+footer {
+    color: #64748b;
+}
