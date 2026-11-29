@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | MiniRecruit{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1>Recruitment Dashboard</h1>
+
+    <p class="text-secondary">
+        Recruitment application overview
+    </p>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h6>Total Vacancies</h6>
+                <h2>{{ jobs|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h6>Total Applicants</h6>
+                <h2>{{ applications|length }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <h3>Applications</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered">
+
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Candidate</th>
+                    <th>Email</th>
+                    <th>Job ID</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in applications %}
+
+                <tr>
+                    <td>#{{ item.id }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.email }}</td>
+                    <td>{{ item.job_id }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">
+                        No applications yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
